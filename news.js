@@ -145,12 +145,29 @@
     return '<li><span class="when">' + esc(s.when) + " · " + esc(s.time) + '</span><span class="show">' + esc(s.show) + "</span></li>";
   }).join("");
 
-  // Alerts (prototype: nothing is sent)
-  if (N.alerts) { $("#alerts-title").textContent = N.alerts.title; $("#alerts-text").textContent = N.alerts.text; }
-  $("#alert-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    toast("🎭 Thanks! This is just a prototype, so no emails are sent yet. Gus Gus appreciates the enthusiasm.");
-    $("#alert-email").value = "";
+  // Alerts sign-up: sends to Buttondown when alerts.buttondownUser is set, otherwise prototype message
+  var AL = N.alerts || {};
+  if (N.alerts) { $("#alerts-title").textContent = AL.title; $("#alerts-text").textContent = AL.text; }
+  var form = $("#alert-form"), email = $("#alert-email");
+  var bdUser = String(AL.buttondownUser || "").trim();
+  if (bdUser) {
+    form.action = "https://buttondown.com/api/emails/embed-subscribe/" + encodeURIComponent(bdUser);
+    email.name = "email";
+  }
+  form.addEventListener("submit", function (e) {
+    if (!bdUser) {
+      e.preventDefault();
+      toast("🎭 Thanks! This is just a prototype, so no emails are sent yet. Gus Gus appreciates the enthusiasm.");
+      email.value = "";
+      return;
+    }
+    // The form posts quietly into a hidden frame, so the visitor stays on the page.
+    var btn = form.querySelector("button");
+    btn.disabled = true;
+    setTimeout(function () {
+      toast("💌 You're signed up! Watch your inbox for one thank-you email from Gus Live News. That's the only one, since this site is just for fun.");
+      email.value = ""; btn.disabled = false;
+    }, 600);
   });
 
   // Footer

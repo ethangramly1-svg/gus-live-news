@@ -113,7 +113,13 @@ window.NEWS = {
   /* ---------- Alerts sign-up box ---------- */
   alerts: {
     title: "BE THE FIRST TO KNOW",
-    text: "Breaking Gus Gus news alerts in your inbox."
+    text: "Breaking Gus Gus news alerts in your inbox.",
+    // Your Buttondown username (from buttondown.com). When this is filled in, every
+    // email typed into the form is added to your Buttondown subscriber list, and
+    // Buttondown sends that person one email (set its text to "Thank you for signing up").
+    // No other emails go out unless you write and send one from Buttondown yourself.
+    // Leave it "" and the form just shows a "this is a prototype" message.
+    buttondownUser: ""
   },
 
   /* ---------- Footer ---------- */

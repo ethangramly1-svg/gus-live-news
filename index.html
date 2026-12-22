@@ -158,7 +158,7 @@
           <h2 id="alerts-title" class="section-title"></h2>
           <p id="alerts-text"></p>
         </div>
-        <form class="alert-form" id="alert-form">
+        <form class="alert-form" id="alert-form" method="post" target="alert-frame">
           <label for="alert-email" class="sr-only">Email address</label>
           <input id="alert-email" type="email" placeholder="Email address" autocomplete="off" required>
           <button type="submit" class="btn-blue">Send me alerts</button>
@@ -184,6 +184,7 @@
     </div>
   </footer>
 
+  <iframe name="alert-frame" id="alert-frame" title="Sign-up result" hidden></iframe>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="news-data.js"></script>
