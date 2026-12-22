@@ -119,7 +119,7 @@ window.NEWS = {
     // Buttondown sends that person one email (set its text to "Thank you for signing up").
     // No other emails go out unless you write and send one from Buttondown yourself.
     // Leave it "" and the form just shows a "this is a prototype" message.
-    buttondownUser: ""
+    buttondownUser: "EthanCGramly"
   },
 
   /* ---------- Footer ---------- */
