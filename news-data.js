@@ -61,12 +61,15 @@ window.NEWS = {
 
   /* ---------- ON AIR: the live stream box and the schedule ---------- */
   onAir: {
-    video: "",          // a YouTube link, e.g. "https://www.youtube.com/watch?v=uUBzaIqh5Wk" (leave "" for the placeholder)
-    title: "[Stream title]",
+    // A YouTube or Instagram link (leave "" for the placeholder)
+    video: "https://www.instagram.com/reel/CWriFSFJ7b_/",
+    kicker: "🔴 EXCLUSIVE · ON AIR",
+    title: "Heart of Gold: Gus Spills What It Really Means to Love Like You Mean It",
+    deck: "No gavel, no bidding war, no script. Just Gus Gus, unfiltered, on faith, family and why the best things in life were never for sale.",
     schedule: [
-      { when: "NOW",   time: "[TIME]", show: "[Current show]" },
-      { when: "NEXT",  time: "[TIME]", show: "[Next show]" },
-      { when: "LATER", time: "[TIME]", show: "[Later show]" }
+      { when: "LIVE",  time: "WED, DEC 23 · 7:00 PM", show: "Heart of Gold: Gus Spills It All" },
+      { when: "NEXT",  time: "FRI, DEC 25 · 10:00 AM", show: "Christmas Morning with the Heredias" },
+      { when: "LATER", time: "THU, DEC 31 · 11:00 PM", show: "New Year's Countdown: Gus Gus Predicts 2027's Power Couples" }
     ]
   },
 

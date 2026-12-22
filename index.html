@@ -15,12 +15,6 @@
 </head>
 <body>
 
-  <!-- Entertainment disclaimer: always visible at the very top -->
-  <div class="disclaimer" role="note">
-    <strong>🎭 FOR ENTERTAINMENT ONLY.</strong>
-    Gus Live News is a made-up creation, a prototype and an experiment. Nothing here is real news.
-  </div>
-
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="#top" aria-label="Gus Live News home">
@@ -105,13 +99,21 @@
     <!-- ===================== ON AIR ===================== -->
     <section class="onair" id="live" aria-labelledby="onair-title">
       <div class="wrap onair-grid">
+        <div class="stream">
+          <div class="stream-head">
+            <span class="stream-kicker" id="stream-kicker"></span>
+            <h3 class="stream-title" id="stream-title"></h3>
+            <p class="stream-deck" id="stream-deck"></p>
+          </div>
         <div class="player" id="player">
           <div class="player-placeholder" id="player-placeholder">
             <span class="play" aria-hidden="true">▶</span>
             <span class="player-label" id="player-title"></span>
-            <span class="slot-hint">Video slot: paste a YouTube link into onAir.video in news-data.js</span>
+            <span class="slot-hint">Video slot: paste a YouTube or Instagram link into onAir.video in news-data.js</span>
             <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
           </div>
+        </div>
+        <a class="watch-link" id="watch-link" href="#" target="_blank" rel="noopener" hidden></a>
         </div>
         <div class="schedule">
           <h2 id="onair-title" class="section-title light">ON AIR</h2>

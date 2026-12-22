@@ -26,6 +26,15 @@
     return m ? m[1] : "";
   }
 
+  // Instagram reel or post link -> its embed page
+  function instagramEmbed(url) {
+    var m = String(url || "").match(/instagram\.com\/(reel|reels|p|tv)\/([\w-]+)/);
+    if (!m) return null;
+    var kind = m[1] === "reels" ? "reel" : m[1];
+    var link = "https://www.instagram.com/" + kind + "/" + m[2] + "/";
+    return { link: link, embed: link + "embed/" };
+  }
+
   function toast(msg) {
     var t = $("#toast"); t.textContent = msg; t.classList.add("show");
     clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("show"); }, 3200);
@@ -78,10 +87,20 @@
   // On air
   var A = N.onAir || {};
   $("#player-title").textContent = A.title || "";
-  var vid = youtubeId(A.video);
+  $("#stream-kicker").textContent = A.kicker || "";
+  $("#stream-title").textContent = A.title || "";
+  $("#stream-deck").textContent = A.deck || "";
+  var vid = youtubeId(A.video), ig = instagramEmbed(A.video), wl = $("#watch-link");
   if (vid) {
     $("#player").innerHTML = '<iframe src="https://www.youtube.com/embed/' + vid + '" title="' + esc(A.title || "Live stream") +
       '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+    wl.href = "https://www.youtube.com/watch?v=" + vid; wl.textContent = "▶ Watch on YouTube"; wl.hidden = false;
+  } else if (ig) {
+    var player = $("#player");
+    player.classList.add("vertical");
+    player.innerHTML = '<iframe src="' + ig.embed + '" title="' + esc(A.title || "Video") +
+      '" loading="lazy" scrolling="no" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>';
+    wl.href = ig.link; wl.textContent = "▶ Watch on Instagram"; wl.hidden = false;
   }
   $("#schedule").innerHTML = (A.schedule || []).map(function (s) {
     return '<li><span class="when">' + esc(s.when) + " · " + esc(s.time) + '</span><span class="show">' + esc(s.show) + "</span></li>";

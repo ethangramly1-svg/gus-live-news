@@ -29,10 +29,6 @@ p { margin: 0; }
 .wrap { width: min(1320px, 100% - 3rem); margin-inline: auto; }
 :focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 6px; }
 
-/* ---------- Disclaimer strip ---------- */
-.disclaimer { background: var(--blue); color: #fff; text-align: center; font-size: .88rem; padding: .5rem 1rem; border-bottom: 1px solid var(--blue-dark); }
-.disclaimer strong { letter-spacing: .04em; }
-
 /* ---------- Top bar ---------- */
 .topbar { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid #E3ECFA; }
 .topbar-inner { display: flex; align-items: center; gap: 1.6rem; min-height: 76px; }
@@ -130,8 +126,15 @@ p { margin: 0; }
 /* ---------- On air ---------- */
 .onair { background: var(--navy); color: #fff; padding: 5rem 0; }
 .onair-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 4rem; align-items: start; }
+.stream-head { margin-bottom: 1.6rem; }
+.stream-kicker { display: inline-block; font-family: var(--ff-head); font-weight: 800; letter-spacing: .14em; font-size: 1rem; color: #fff; background: var(--red); padding: .2rem .8rem; border-radius: 999px; }
+.stream-title { font-family: var(--ff-head); font-weight: 800; font-size: clamp(2.2rem, 4.4vw, 3.6rem); line-height: 1; margin: .9rem 0 .8rem; background: linear-gradient(180deg, #fff 30%, var(--light)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stream-deck { color: #D6E6FF; font-size: 1.08rem; max-width: 40rem; }
 .player { aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--navy-2); position: relative; }
 .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.player.vertical { aspect-ratio: auto; height: min(780px, 150vw); max-width: 440px; background: #fff; border: 6px solid var(--light); box-shadow: 0 30px 60px rgba(0, 0, 0, .35); }
+.watch-link { display: inline-flex; margin-top: 1.2rem; font-weight: 600; color: var(--navy); background: var(--light); text-decoration: none; padding: .7rem 1.4rem; border-radius: 999px; }
+.watch-link:hover { background: #fff; }
 .player-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8rem; background: radial-gradient(500px 300px at 30% 100%, rgba(140, 203, 255, .3), transparent 70%), var(--navy-2); text-align: center; padding: 1rem; }
 .play { width: 84px; height: 84px; border-radius: 50%; background: var(--light); color: var(--navy); display: grid; place-items: center; font-size: 1.8rem; padding-left: 6px; }
 .player-label { font-family: var(--ff-head); font-weight: 700; font-size: 1.6rem; }
