@@ -118,6 +118,35 @@
         <div class="schedule">
           <h2 id="onair-title" class="section-title light">ON AIR</h2>
           <ul id="schedule"></ul>
+          <figure class="peek" id="peek" hidden>
+            <div class="slot peek-photo" id="peek-photo"></div>
+            <figcaption>
+              <span class="peek-label" id="peek-label"></span>
+              <strong id="peek-title"></strong>
+              <span id="peek-text"></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PREVIOUSLY ON GUS LIVE (replay) ===================== -->
+    <section class="replay" id="replay" aria-labelledby="replay-title" hidden>
+      <div class="wrap replay-grid">
+        <div class="replay-video">
+          <div class="player vertical" id="replay-player"></div>
+          <a class="watch-link" id="replay-link" href="#" target="_blank" rel="noopener" hidden></a>
+        </div>
+        <div class="replay-copy">
+          <h2 class="section-title">PREVIOUSLY ON<br>GUS LIVE</h2>
+          <span class="replay-label" id="replay-label"></span>
+          <h3 class="replay-title" id="replay-title"></h3>
+          <p class="replay-text" id="replay-text"></p>
+          <blockquote class="replay-quote" id="replay-quote"></blockquote>
+          <figure class="replay-photo">
+            <div class="slot" id="replay-photo"></div>
+            <figcaption id="replay-caption"></figcaption>
+          </figure>
         </div>
       </div>
     </section>

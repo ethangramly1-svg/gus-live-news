@@ -6,7 +6,7 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   // Fills a .slot with a photo, or a labeled placeholder showing where the image goes.
-  function fillSlot(el, src, label, hint) {
+  function fillSlot(el, src, label, hint, pos) {
     if (!el) return;
     function placeholder() {
       el.classList.add("empty");
@@ -16,6 +16,7 @@
     if (!src) { placeholder(); return; }
     var img = new Image();
     img.alt = label; img.loading = "lazy";
+    if (pos) img.style.objectPosition = pos;
     img.onerror = placeholder;
     img.src = src;
     el.innerHTML = ""; el.appendChild(img);
@@ -33,6 +34,26 @@
     var kind = m[1] === "reels" ? "reel" : m[1];
     var link = "https://www.instagram.com/" + kind + "/" + m[2] + "/";
     return { link: link, embed: link + "embed/" };
+  }
+
+  // Puts a YouTube or Instagram player into box, and a "watch on" link into linkEl. Returns false if the link isn't one of those.
+  function embedVideo(box, linkEl, url, title) {
+    var vid = youtubeId(url), ig = instagramEmbed(url);
+    if (vid) {
+      box.classList.remove("vertical");
+      box.innerHTML = '<iframe src="https://www.youtube.com/embed/' + vid + '" title="' + esc(title || "Video") +
+        '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+      linkEl.href = "https://www.youtube.com/watch?v=" + vid; linkEl.textContent = "▶ Watch on YouTube"; linkEl.hidden = false;
+      return true;
+    }
+    if (ig) {
+      box.classList.add("vertical");
+      box.innerHTML = '<iframe src="' + ig.embed + '" title="' + esc(title || "Video") +
+        '" loading="lazy" scrolling="no" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>';
+      linkEl.href = ig.link; linkEl.textContent = "▶ Watch on Instagram"; linkEl.hidden = false;
+      return true;
+    }
+    return false;
   }
 
   function toast(msg) {
@@ -60,7 +81,8 @@
   }).join("");
   $("#lead-summary").textContent = B.summary || "";
   $("#lead-byline").textContent = B.byline || "";
-  fillSlot($("#lead-photo"), B.photo, B.photoLabel || "Lead story photo");
+  fillSlot($("#lead-photo"), B.photo, B.photoLabel || "Lead story photo", null, B.pos);
+  if (B.tall) document.querySelector(".lead-photo").classList.add("tall");
   $("#lead-caption").textContent = B.photoCaption || "";
 
   // Marquee
@@ -77,11 +99,13 @@
   // Top stories
   var grid = $("#story-grid");
   grid.innerHTML = (N.stories || []).map(function (s, i) {
-    return '<article class="story"><div class="slot" data-i="' + i + '"></div><div class="story-body">' +
-      '<span class="story-tag">' + esc(s.tag) + "</span><h3>" + esc(s.headline) + '</h3><p class="story-meta">' + esc(s.meta) + "</p></div></article>";
+    var open = s.link ? '<a class="story" href="' + esc(s.link) + '">' : '<article class="story">';
+    var close = s.link ? "</a>" : "</article>";
+    return open + '<div class="slot" data-i="' + i + '"></div><div class="story-body">' +
+      '<span class="story-tag">' + esc(s.tag) + "</span><h3>" + esc(s.headline) + '</h3><p class="story-meta">' + esc(s.meta) + "</p></div>" + close;
   }).join("");
   (N.stories || []).forEach(function (s, i) {
-    fillSlot(grid.querySelector('.slot[data-i="' + i + '"]'), s.photo, "Story photo: " + s.tag);
+    fillSlot(grid.querySelector('.slot[data-i="' + i + '"]'), s.photo, s.headline || ("Story photo: " + s.tag), null, s.pos);
   });
 
   // On air
@@ -90,17 +114,32 @@
   $("#stream-kicker").textContent = A.kicker || "";
   $("#stream-title").textContent = A.title || "";
   $("#stream-deck").textContent = A.deck || "";
-  var vid = youtubeId(A.video), ig = instagramEmbed(A.video), wl = $("#watch-link");
-  if (vid) {
-    $("#player").innerHTML = '<iframe src="https://www.youtube.com/embed/' + vid + '" title="' + esc(A.title || "Live stream") +
-      '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
-    wl.href = "https://www.youtube.com/watch?v=" + vid; wl.textContent = "▶ Watch on YouTube"; wl.hidden = false;
-  } else if (ig) {
-    var player = $("#player");
-    player.classList.add("vertical");
-    player.innerHTML = '<iframe src="' + ig.embed + '" title="' + esc(A.title || "Video") +
-      '" loading="lazy" scrolling="no" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>';
-    wl.href = ig.link; wl.textContent = "▶ Watch on Instagram"; wl.hidden = false;
+  embedVideo($("#player"), $("#watch-link"), A.video, A.title);
+
+  // Sneak peek of the next stream
+  var P = A.sneakPeek;
+  if (P) {
+    $("#peek").hidden = false;
+    fillSlot($("#peek-photo"), P.photo, P.title || "Sneak peek", null, P.pos);
+    $("#peek-label").textContent = P.label || "";
+    $("#peek-title").textContent = P.title || "";
+    $("#peek-text").textContent = P.text || "";
+  }
+
+  // Previously on Gus Live (replay)
+  var R = N.replay;
+  if (R) {
+    $("#replay").hidden = false;
+    $("#replay-label").textContent = R.label || "";
+    $("#replay-title").textContent = R.title || "";
+    $("#replay-text").textContent = R.text || "";
+    $("#replay-quote").textContent = R.quote || "";
+    $("#replay-quote").hidden = !R.quote;
+    fillSlot($("#replay-photo"), R.photo, R.title || "Replay photo", null, R.pos);
+    $("#replay-caption").textContent = R.photoCaption || "";
+    if (!embedVideo($("#replay-player"), $("#replay-link"), R.video, R.title)) {
+      $("#replay-player").innerHTML = '<div class="player-placeholder"><span class="play" aria-hidden="true">▶</span><span class="slot-hint">Replay slot: paste a YouTube or Instagram link into replay.video</span></div>';
+    }
   }
   $("#schedule").innerHTML = (A.schedule || []).map(function (s) {
     return '<li><span class="when">' + esc(s.when) + " · " + esc(s.time) + '</span><span class="show">' + esc(s.show) + "</span></li>";
