@@ -149,7 +149,7 @@
   if (N.alerts) { $("#alerts-title").textContent = N.alerts.title; $("#alerts-text").textContent = N.alerts.text; }
   $("#alert-form").addEventListener("submit", function (e) {
     e.preventDefault();
-    toast("🎭 Prototype only: no alerts are sent. Gus Gus appreciates the enthusiasm.");
+    toast("🎭 Thanks! This is just a prototype, so no emails are sent yet. Gus Gus appreciates the enthusiasm.");
     $("#alert-email").value = "";
   });
 

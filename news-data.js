@@ -113,7 +113,7 @@ window.NEWS = {
   /* ---------- Alerts sign-up box ---------- */
   alerts: {
     title: "BE THE FIRST TO KNOW",
-    text: "Breaking Gus Gus news alerts in your inbox. (Prototype only: nothing is actually sent.)"
+    text: "Breaking Gus Gus news alerts in your inbox."
   },
 
   /* ---------- Footer ---------- */
