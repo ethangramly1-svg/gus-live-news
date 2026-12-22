@@ -30,7 +30,7 @@ p { margin: 0; }
 :focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 6px; }
 
 /* ---------- Disclaimer strip ---------- */
-.disclaimer { background: #FFF4C2; color: #4A3B00; text-align: center; font-size: .88rem; padding: .5rem 1rem; border-bottom: 1px solid #E8D27A; }
+.disclaimer { background: var(--blue); color: #fff; text-align: center; font-size: .88rem; padding: .5rem 1rem; border-bottom: 1px solid var(--blue-dark); }
 .disclaimer strong { letter-spacing: .04em; }
 
 /* ---------- Top bar ---------- */
@@ -106,7 +106,7 @@ p { margin: 0; }
 .updates { padding: 3rem 0 5rem; }
 .updates-grid { display: grid; grid-template-columns: 320px 1fr; gap: 4rem; }
 .updates-head p { color: var(--muted); margin-top: 1rem; }
-.mini-disclaimer { font-size: .82rem; background: #FFF4C2; color: #4A3B00 !important; padding: .45rem .75rem; border-radius: 10px; display: inline-block; }
+.mini-disclaimer { font-size: .82rem; background: var(--light); color: var(--navy) !important; padding: .45rem .75rem; border-radius: 10px; display: inline-block; }
 .timeline { list-style: none; margin: 0; padding: 0; border-left: 3px solid var(--light); }
 .timeline li { position: relative; padding: 0 0 2rem 2rem; }
 .timeline li::before { content: ""; position: absolute; left: -10px; top: .35rem; width: 17px; height: 17px; border-radius: 50%; background: #fff; border: 3px solid var(--sky); }
@@ -156,7 +156,7 @@ p { margin: 0; }
 /* ---------- Footer ---------- */
 .footer { background: var(--navy); color: #D6E6FF; padding: 4rem 0 2rem; }
 .footer-top { display: grid; grid-template-columns: auto 1fr; gap: 3rem; align-items: start; padding-bottom: 2.5rem; }
-.footer-disclaimer { max-width: 46rem; font-size: .95rem; background: rgba(255, 244, 194, .08); border: 1px solid rgba(255, 244, 194, .35); border-radius: 14px; padding: 1rem 1.2rem; }
+.footer-disclaimer { max-width: 46rem; font-size: .95rem; background: rgba(140, 203, 255, .08); border: 1px solid rgba(140, 203, 255, .4); border-radius: 14px; padding: 1rem 1.2rem; }
 .footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-top: 1px solid rgba(140, 203, 255, .25); padding-top: 1.4rem; font-size: .9rem; }
 .footer-bottom a { text-decoration: none; }
 .footer-bottom a:hover { color: #fff; }
